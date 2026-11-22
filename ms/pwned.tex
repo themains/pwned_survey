@@ -61,7 +61,7 @@ setwd(githubdir)
 \end{comment}
 %
 % The "title" command has an optional parameter, allowing the author to define a "short title" to be used in page headers.
-\title[Pwned]{Pwned: The Risk of Exposure From Data Breaches}\titlenote{Research revision, September 10, 2026, of the 2019 paper. Data, scripts, and supporting information can be downloaded from \url{http://github.com/themains/pwned_survey}.}
+\title[Pwned]{Pwned: The Risk of Exposure From Data Breaches}\titlenote{Author revision of the 2019 paper, November 21, 2026. Data, scripts, and supporting information can be downloaded from \url{https://github.com/themains/pwned_survey}.}
 
 %
 % The "author" command and its associated commands are used to define the authors and their affiliations.
@@ -149,7 +149,13 @@ With each request, HIBP returns some metadata on the kind of breaches. (See the 
 
 \section{Results}
 
-After removing \duplicateCount{} exact duplicate records, \eventCount{} recorded exposures are associated with the \sampleSize{} emails on file. On average, there are \meanExposures{} records per person; the median is \medianExposures{}. At least one exposure is recorded for \exposedPercent{}\% of sampled adults. Each record represents one person--breach pair, not a distinct breach incident.
+Table~\ref{tab:exposure_funnel} counts an exposure each time a sampled adult's email appears in a distinct HIBP breach record. Removing \duplicateCount{} identical copies of records leaves \eventCount{} person--breach pairs. The median adult appears in \medianExposures{} records. The \exposedPercent{}\% with any match is the same as in the original analysis.
+
+\input{../tabs/exposure_funnel.tex}
+
+Spam lists record the circulation of personal information and can include addresses obtained outside a breached system. HIBP marked every matched record as verified and classified \spamPercent{}\% as spam-list records. Of the \sampleSize{} adults, \noMatch{} had no match, \spamOnly{} matched only spam lists, and \nonspamExposed{} matched at least one nonspam breach. Counting each person--breach pair once, the mean number of nonspam records is \fullSampleNonspamMean{} across the full sample and \conditionalNonspamMean{} among adults with a nonspam match.
+
+The 2019 analysis retained adults with no match but dropped those who appeared only on spam lists. Its nonspam records therefore yield a mean of \historicalMean{} across \historicalDenominator{} people. Giving the \spamOnly{} omitted adults their zero counts lowers the mean to \fullSampleRawMean{}. Removing \nonspamDuplicates{} duplicate nonspam records gives the full-sample mean in Table~\ref{tab:exposure_funnel}.
 
 The association between exposure counts and socioeconomic characteristics runs counter to what focusing on traditional concerns around the digital divide would lead us to believe. One possible explanation is that people who use online services more accumulate more exposures. We do not measure service use here, so this remains a hypothesis. (See SI 1 Tables and SI 2 Figures for corresponding regressions and figures illustrating group-wise means along with the 95\% confidence intervals.)
 
@@ -165,7 +171,7 @@ To assess the source of the exposure, we checked the source of the breaches. The
 
 \input{../tabs/domains.tex}
 
-The analysis so far includes all recorded exposures. All observed records are marked verified (\verifiedPercent{}\%); \spamPercent{}\% are categorized as {\it SpamList}. Excluding spam lists leaves \nonspamCount{} qualifying records. We retain all \sampleSize{} respondents, including those with zero qualifying records: the mean is \nonspamMean{} and \nonspamPercent{}\% have at least one qualifying exposure.
+Table~\ref{tab:socdem_verified_dat} shows the same demographic comparisons after excluding spam lists. Each group includes adults with zero nonspam records.
 
 \input{../tabs/tab4_freq_se_by_validate_group.tex}
 

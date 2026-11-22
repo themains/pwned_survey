@@ -11,6 +11,12 @@ totals <- outcomes |>
     .by = outcome
   )
 
+# The 2019 filter retained unmatched profiles but dropped people with only spam-list records.
+no_match <- sum(people$all_exposures == 0L)
+spam_only <- sum(people$all_exposures > 0L & people$nonspam_exposures == 0L)
+raw_nonspam <- sum(raw_events$IsVerified & !raw_events$IsSpamList)
+nonspam_totals <- totals |> filter(outcome == "nonspam_exposures")
+
 group_stats <- map_dfr(c("age_group", "education", "sex", "race"), \(variable) {
   outcomes |>
     group_by(outcome, category = .data[[variable]]) |>

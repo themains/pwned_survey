@@ -119,10 +119,33 @@ for (variable in c("age", "education", "race", "sex")) {
 
 catalog <- jsonlite::fromJSON("data/breaches.json")
 all_totals <- totals |> filter(outcome == "all_exposures")
-nonspam_totals <- totals |> filter(outcome == "nonspam_exposures")
 all_means <- group_stats |> filter(outcome == "all_exposures")
 nonspam_means <- group_stats |> filter(outcome == "nonspam_exposures")
+exposure_table <- totals |>
+  transmute(
+    rule = if_else(outcome == "all_exposures", "All records", "Nonspam only"),
+    exposed = format(exposed, big.mark = ",", trim = TRUE),
+    share = sprintf("%.2f", 100 * share_exposed),
+    records = format(records, big.mark = ",", trim = TRUE),
+    per_person = sprintf("%.2f", mean)
+  )
+writeLines(kable(
+  exposure_table, format = "latex", booktabs = TRUE, align = "lrrrr",
+  col.names = c("Include", "People", "Percent", "Records", "Mean"),
+  caption = paste0("Recorded email exposures among ", format(nrow(people), big.mark = ","),
+                   " adults. People and percent give the number and share with a match. ",
+                   "The mean counts records per sampled adult, including zeros."),
+  label = "exposure_funnel"
+), "tabs/exposure_funnel.tex")
+
 numbers <- c(
+  noMatch = no_match, spamOnly = spam_only, nonspamExposed = nonspam_totals$exposed,
+  historicalDenominator = nrow(people) - spam_only,
+  historicalMean = sprintf("%.3f", raw_nonspam / (nrow(people) - spam_only)),
+  fullSampleRawMean = sprintf("%.3f", raw_nonspam / nrow(people)),
+  nonspamDuplicates = raw_nonspam - nonspam_totals$records,
+  fullSampleNonspamMean = sprintf("%.4f", nonspam_totals$mean),
+  conditionalNonspamMean = sprintf("%.3f", nonspam_totals$records / nonspam_totals$exposed),
   sampleSize = nrow(people), eventCount = nrow(events),
   duplicateCount = nrow(raw_events) - nrow(events),
   exposedPercent = sprintf("%.2f", 100 * all_totals$share_exposed),
@@ -154,7 +177,8 @@ for (category in c("No HS", "Postgrad Degree", "Black", "White", "Hispanic/Latin
   )
 }
 count_names <- c(
-  "sampleSize", "eventCount", "nonspamCount", "missingDomainCount", "topDomainEvents"
+  "sampleSize", "eventCount", "nonspamCount", "missingDomainCount", "topDomainEvents",
+  "noMatch", "spamOnly", "nonspamExposed", "historicalDenominator"
 )
 numbers[count_names] <- format(as.integer(numbers[count_names]), big.mark = ",", trim = TRUE)
 writeLines(paste0("\\newcommand{\\", names(numbers), "}{", numbers, "}"), "tabs/numbers.tex")

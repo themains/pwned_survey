@@ -25,6 +25,17 @@ test_that("counts represent unique person-breach events", {
   expect_equal(people$nonspam_exposures, independent_counts)
 })
 
+test_that("the 2019 nonspam filter retains unmatched profiles but drops spam-only profiles", {
+  historical_rows <- profiles |>
+    select(id) |>
+    left_join(raw_events, by = "id") |>
+    filter(is.na(Name) | (IsVerified & !IsSpamList))
+  expect_equal(n_distinct(historical_rows$id), nrow(people) - spam_only)
+  expect_equal(sum(!is.na(historical_rows$Name)), raw_nonspam)
+  expect_equal(sum(is.na(historical_rows$Name)), no_match)
+  expect_equal(raw_nonspam - nonspam_totals$records, 26L)
+})
+
 test_that("labels match source codes and all observed adults have age groups", {
   for (code in 1:8) {
     expected <- c("White", "Black", "Hispanic/Latino", "Asian", "Native American",
