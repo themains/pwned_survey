@@ -74,6 +74,8 @@ Ken Cor and Gaurav Sood
 - [private_gov](https://github.com/themains/private_gov): tracking on government websites.
 - [know_your_ip](https://github.com/themains/know_your_ip): IP-address information.
 
+<!-- adjacent:start -->
+
 ## 🔗 Adjacent Repositories
 
 - [themains/pwned_voters](https://github.com/themains/pwned_voters) — Have I Been Pwned? Yes. Evidence from HIBP and Emails From Voter Registration Files.
@@ -81,3 +83,5 @@ Ken Cor and Gaurav Sood
 - [themains/private_blacklight](https://github.com/themains/private_blacklight) — Privacy Online and Digital Divide on Online Privacy
 - [themains/domain_knowledge](https://github.com/themains/domain_knowledge) — Domain Knowledge: Learning with pydomains
 - [themains/govdomains](https://github.com/themains/govdomains) — Hybrid government hostname inference from patterns and source lists, with Common Crawl discovery and dated evidence.
+
+<!-- adjacent:end -->
