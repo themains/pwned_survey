@@ -74,10 +74,16 @@ Ken Cor and Gaurav Sood
 - [private_gov](https://github.com/themains/private_gov): tracking on government websites.
 - [know_your_ip](https://github.com/themains/know_your_ip): IP-address information.
 
+<!-- adjacent:start -->
+
 ## 🔗 Adjacent Repositories
 
 - [themains/pwned_voters](https://github.com/themains/pwned_voters) — Have I Been Pwned? Yes. Evidence from HIBP and Emails From Voter Registration Files.
 - [themains/pwned_pols](https://github.com/themains/pwned_pols) — A third of the politicians have had their data breached at least once. More alarmingly, over one in five have had their sensitive data, such as bank account numbers, biometric data, browsing history, chat logs, credit card CVV, etc., breached.
 - [themains/private_blacklight](https://github.com/themains/private_blacklight) — Privacy Online and Digital Divide on Online Privacy
-- [themains/domain_knowledge](https://github.com/themains/domain_knowledge) — Domain Knowledge: Learning with pydomains
-- [themains/govdomains](https://github.com/themains/govdomains) — Hybrid government hostname inference from patterns and source lists, with Common Crawl discovery and dated evidence.
+- [themains/bad_domains](https://github.com/themains/bad_domains) — Exposure to Malicious Websites
+- [themains/gov_privacy](https://github.com/themains/gov_privacy) — How common are third-party cookies, trackers, key loggers, etc. on government websites?
+
+_Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
+
+<!-- adjacent:end -->
