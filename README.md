@@ -66,14 +66,6 @@ A dated revision freezes a reviewed commit, source data, R lockfile, generated e
 
 Ken Cor and Gaurav Sood
 
-## Adjacent repositories
-
-- [reg_breach](https://github.com/themains/pwned_voters): HIBP evidence from voter-registration emails.
-- [pwned_pols](https://github.com/themains/pwned_pols): data exposure among politicians.
-- [private_blacklight](https://github.com/themains/private_blacklight): privacy online and the digital divide.
-- [private_gov](https://github.com/themains/private_gov): tracking on government websites.
-- [know_your_ip](https://github.com/themains/know_your_ip): IP-address information.
-
 <!-- adjacent:start -->
 
 ## 🔗 Adjacent Repositories
