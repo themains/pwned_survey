@@ -1,0 +1,26 @@
+# Generated from https://github.com/soodoku/soodoku.github.io/blob/main/research/catalog.json
+# Edit the catalog, not this file.
+cff-version: 1.2.0
+message: If you use these materials, please cite the paper.
+title: "Replication materials for: Pwned: The Risk of Exposure From Data Breaches"
+authors:
+  - given-names: "Gaurav"
+    family-names: "Sood"
+  - given-names: "Ken"
+    family-names: "Cor"
+repository-code: "https://github.com/themains/pwned_survey"
+url: "https://gsood.com/research/pwned-how-often-are-americans-online-accounts-breached/"
+preferred-citation:
+  type: conference-paper
+  title: "Pwned: The Risk of Exposure From Data Breaches"
+  authors:
+    - given-names: "Gaurav"
+      family-names: "Sood"
+    - given-names: "Ken"
+      family-names: "Cor"
+  collection-title: "Proceedings of the 10th ACM Conference on Web Science"
+  start: "289"
+  end: "292"
+  year: 2019
+  doi: "10.1145/3292522.3326046"
+  url: "https://doi.org/10.1145/3292522.3326046"
