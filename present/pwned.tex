@@ -72,11 +72,11 @@ setwd(githubdir)
 \frame{
 \begin{large_enum}
 	\item[-]<1-6>\normalsize{\texttt{September 22, 2016}}
-    \item[]<2-6>\normalsize{\textit{Yahoo!} reveals that \alert<6>{500M} accounts have been compromised.}
+    \item[]<2-6>\normalsize{\textit{Yahoo!} reveals that at least \alert<6>{500M} accounts have been compromised.}
 	\item[-]<3-6>\normalsize{\texttt{December 14, 2016}}
-	\item[]<4-6>\normalsize{\textit{Yahoo!} announces that data had been stolen from nearly \alert<6>{1 billion} user accounts in a different breach.}
-	\item[-]<5-6>\normalsize{Verizon, in the middle of negotiating a takeover of \textit{Yahoo!}, values the breaches at \$350M, less than a \alert<6>{quarter-cent per breached account}.}
-	\item[-]<7>\normalsize{\texttt{October 4, 2017}}
+	\item[]<4-6>\normalsize{\textit{Yahoo!} announces that data had been stolen from more than \alert<6>{1 billion} user accounts in a different breach.}
+	\item[-]<5-6>\normalsize{Verizon and \textit{Yahoo!} cut the purchase price by \$350M, about \alert<6>{23 cents} per reported account if we count the two breaches separately.}
+	\item[-]<7>\normalsize{\texttt{October 3, 2017}}
 	\item[]<8>\normalsize{\textit{Yahoo!} revises the estimate for the latter breach to 3 billion.}
 \end{large_enum}
 }
@@ -128,8 +128,8 @@ setwd(githubdir)
 	\item[-]<2-5>Have I Been Pwned (HIBP):
 		\begin{enumerate}
 			\item[-]<3->Clearinghouse of information about data breaches
-			\item[-]<4->July 2018 catalog: \catalogCount{} breaches covering \catalogDomains{} unique domains
-			\item[-]<5->Information about \catalogAccounts{} breached accounts
+			\item[-]<4->July 2018 catalog: \catalogCount{} entries covering \catalogDomains{} named domains
+			\item[-]<5->Account counts sum to \catalogAccounts{} across entries
 		\end{enumerate}
 	\item[-]<6>Query HIBP with the email ID on the file.
 	\end{large_enum}
@@ -137,7 +137,7 @@ setwd(githubdir)
 \only<7->{\Large{Empirical Caveat\\}}
 \begin{large_enum}
 	\item[-]<8->Some breaches are never discovered
-	\item[-]<9>We can only estimate the \textit{lower bound}.
+	\item[-]<9>Spam lists can circulate without a breach.
 \end{large_enum}
 }
 
@@ -146,7 +146,7 @@ setwd(githubdir)
 \begin{large_enum}
 	\item[-]<2->\alert<5>{\eventCount{}} exposure records are associated with the \sampleSize{} emails on file.
 	\item[-]<3->Or on average, there are \alert<5>{\meanExposures{} recorded exposures per person}. The median is \medianExposures{}.
-	\item[-]<4->And at least \alert<5>{\exposedPercent{}\%} of sampled adults have at least one recorded exposure.
+	\item[-]<4->\alert<5>{\exposedPercent{}\%} of sampled adults have at least one recorded exposure.
 \end{large_enum}
 }
 
@@ -247,7 +247,7 @@ setwd(githubdir)
 \frame{
 \Large{Upshot}
 \begin{large_enum}
-	\item[-]<2>at least \exposedPercent{}\% of sampled adults have at least one recorded exposure
+	\item[-]<2>\exposedPercent{}\% of sampled adults have at least one recorded exposure
 	\item[-]<3>online-service use is a possible explanation, not measured here
 	\item[-]<4>exposures are concentrated in a few sources
 	\end{large_enum}

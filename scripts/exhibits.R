@@ -159,7 +159,8 @@ numbers <- c(
   missingDomainCount = sum(is.na(events$domain) | events$domain == ""),
   topDomainCount = sum(domain_counts$n > 100),
   topDomainEvents = sum(domain_counts$n[domain_counts$n > 100]),
-  catalogCount = nrow(catalog), catalogDomains = n_distinct(catalog$Domain),
+  catalogCount = nrow(catalog),
+  catalogDomains = n_distinct(catalog$Domain[catalog$Domain != ""], na.rm = TRUE),
   catalogAccounts = format(sum(catalog$PwnCount), big.mark = ",", scientific = FALSE),
   femaleMaleRatio = sprintf(
     "%.2f", mean(people$all_exposures[people$sex == "Female"]) /

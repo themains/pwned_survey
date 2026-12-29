@@ -70,3 +70,11 @@ test_that("reported contrasts agree with independent group summaries", {
   expect_equal(unname(coef(models$sex)[["sexMale"]]),
                -sex_contrasts$estimate[sex_contrasts$outcome == "all_exposures"])
 })
+
+test_that("the reported domain count excludes unnamed catalog entries", {
+  catalog <- jsonlite::fromJSON(test_path("..", "..", "data", "breaches.json"))
+  domains <- unique(catalog$Domain[!is.na(catalog$Domain) & nzchar(catalog$Domain)])
+  numbers <- readLines(test_path("..", "..", "tabs", "numbers.tex"))
+  expect_equal(length(domains), 277L)
+  expect_true(sprintf("\\newcommand{\\catalogDomains}{%d}", length(domains)) %in% numbers)
+})
