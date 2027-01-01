@@ -73,8 +73,7 @@ Ken Cor and Gaurav Sood
 - [themains/pwned_voters](https://github.com/themains/pwned_voters) — Have I Been Pwned? Yes. Evidence from HIBP and Emails From Voter Registration Files.
 - [themains/pwned_pols](https://github.com/themains/pwned_pols) — A third of the politicians have had their data breached at least once. More alarmingly, over one in five have had their sensitive data, such as bank account numbers, biometric data, browsing history, chat logs, credit card CVV, etc., breached.
 - [themains/private_blacklight](https://github.com/themains/private_blacklight) — Privacy Online and Digital Divide on Online Privacy
-- [themains/bad_domains](https://github.com/themains/bad_domains) — Exposure to Malicious Websites
-- [themains/gov_privacy](https://github.com/themains/gov_privacy) — How common are third-party cookies, trackers, key loggers, etc. on government websites?
+- [themains/bad_domains](https://github.com/themains/bad_domains) — Replication materials for "Bad Domains: Exposure to Malicious Content Online" \(Information, Communication &amp; Society, 2026\)
 
 _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
 
